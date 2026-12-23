@@ -8,6 +8,11 @@ const gwcCopy = {
 
   AR_UI: {
     title: 'شركة الترحيب الكبرى',
+    'stack.pick': 'اختر حاوية',
+    'stack.place': 'اختر موقع الإنزال',
+    'stack.moving': 'جارٍ النقل إلى',
+    'stack.blocked': 'هذا الموقع ممتلئ',
+    'stack.side': 'من الجانب',
     'ct.err': 'اكتب اسمك وبريداً إلكترونياً صحيحاً ورسالتك.',
     'ct.off': 'لم يُربط هذا النموذج ببريد الشركة بعد.',
     'ct.ok': 'وصلت رسالتك.',
@@ -96,9 +101,17 @@ const gwcCopy = {
     'num.5': 'Containers in the first seven months of operation, June to December 2023',
 
     'stack.h': 'Try the yard yourself',
-    'stack.sub': 'Containers with real weight and real gravity. Drag them, throw them, build your own stack.',
+    'stack.sub': 'Drag the top container to another bay, or tap it and then select a destination. Stack up to three containers in each bay.',
+    'stack.keys': 'Use the arrow keys to choose a bay, Enter to lift or place, and Escape to cancel.',
+    'stack.loading': 'Preparing the crane',
+    'stack.pick': 'Select a container',
+    'stack.place': 'Choose a bay',
+    'stack.moving': 'Moving to bay',
+    'stack.blocked': 'Bay full',
+    'stack.overhead': 'Overhead view',
+    'stack.side': 'Side view',
     'stack.count': 'Containers in the yard',
-    'stack.drop': 'Drop a container',
+    'stack.drop': 'Add a container',
     'stack.reset': 'Reset the stack',
 
     'tl.h': 'From breaking ground to full operation',

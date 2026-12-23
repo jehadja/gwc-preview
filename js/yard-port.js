@@ -68,7 +68,7 @@ function pavement(scene, assets) {
   fences.build(scene, false);
 }
 
-function stacks(scene, random, lite) {
+function stacks(scene, random, lite, backdrop) {
   const skin = paint(1024, 218, (ctx, w, h) => {
     ctx.fillStyle = '#e6e4e1'; ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 41; i++) {
@@ -84,7 +84,7 @@ function stacks(scene, random, lite) {
     }
   });
   const slots = [];
-  for (const side of [-1, 1]) for (let block = 0; block < (lite ? 3 : 5); block++) {
+  for (const side of (backdrop ? [-1] : [-1, 1])) for (let block = 0; block < (lite ? 3 : 5); block++) {
     for (let i = 0; i < 45; i++) {
       const x = -154 + 13 * i;
       if (i % 7 === 0 || (x > 252 && x < 359 && side < 0 && block < 2)) continue;
@@ -162,9 +162,9 @@ function cranes(scene, assets) {
   structure.build(scene, false);
 }
 
-function floodlights(scene) {
+function floodlights(scene, backdrop) {
   const parts = new Fabrication();
-  for (const z of [-36, 53]) for (let i = 0; i < 15; i++) {
+  for (const z of (backdrop ? [-36] : [-36, 53])) for (let i = 0; i < 15; i++) {
     const x = i * 44 - 119;
     if ((x > 259 && x < 351) || (z > 0 && x > 359)) continue;
     parts.cylinder(0x595859, x, 13, z, 0.204, 26, 'metal', 'y', 8);
@@ -233,9 +233,9 @@ function traffic(scene, random, assets) {
   };
 }
 
-export function createPort(scene, assets, lite) {
+export function createPort(scene, assets, lite, { backdrop = false } = {}) {
   const random = randomSequence(542);
-  pavement(scene, assets); stacks(scene, random, lite);
-  floodlights(scene); cranes(scene, assets);
+  pavement(scene, assets); stacks(scene, random, lite, backdrop);
+  floodlights(scene, backdrop); cranes(scene, assets);
   return traffic(scene, random, assets);
 }

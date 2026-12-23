@@ -205,7 +205,7 @@ function buildContainer(truck, logo) {
   };
 }
 
-export function createTruck(scene, assets) {
+export function createTruck(scene, assets, { loaded = true } = {}) {
   const truck = new T.Group(); scene.add(truck);
   const chassis = new Fabrication();
   buildCab(chassis); buildChassis(chassis);
@@ -216,7 +216,7 @@ export function createTruck(scene, assets) {
     }
   }
   const turn = wheelSet(truck);
-  const scan = buildContainer(truck, assets.logo);
+  const scan = loaded ? buildContainer(truck, assets.logo) : null;
   panel(truck, lettering('G W C', '#f1f1f1', '#18202b', 256, 64), 0.65, 0.15, 9.153, 1.674, 0, PI / 2);
   panel(truck, lettering('IQ  8317', '#172134', '#ffce62', 256, 64), 0.52, 0.125, 9.122, 0.537, 0, PI / 2);
   panel(truck, lettering('IQ  8317', '#172134', '#ffce62', 256, 64), 0.54, 0.14, -6.371, 0.82, 0, -PI / 2);
@@ -227,5 +227,5 @@ export function createTruck(scene, assets) {
   }
   const beam = new T.SpotLight(0xffeedb, 320, 38, 0.51, 0.86, 1.75);
   beam.position.set(9.3, 1.07, 0); beam.target.position.set(23, 0, 0); truck.add(beam, beam.target);
-  return (x, amount) => { truck.position.x = x; turn(x); scan(amount); };
+  return (x, amount) => { truck.position.x = x; turn(x); scan?.(amount); };
 }

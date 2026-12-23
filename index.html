@@ -164,15 +164,23 @@
 <section id="stack" class="section">
   <div class="section-head">
     <h2 class="h2 wipe"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span data-i18n="stack.h">جرّب الساحة بيدك</span></h2>
-    <p class="lede" data-i18n="stack.sub">حاويات بوزن حقيقي وجاذبية حقيقية. اسحبها، ارمِها، وابنِ رصّتك.</p>
+    <p class="lede" id="pileInstructions" data-i18n="stack.sub">اسحب الحاوية العلوية إلى موقع آخر، أو اضغط عليها ثم اختر مكانها. يمكنك رصّ ثلاث حاويات في كلّ موقع.</p>
   </div>
   <div class="play">
-    <canvas id="pile" aria-label="physics yard"></canvas>
+    <canvas id="pile" tabindex="0" aria-labelledby="pileInstructions" aria-describedby="pileKeys"></canvas>
+    <span class="sr" id="pileKeys" data-i18n="stack.keys">استخدم الأسهم لاختيار الموقع، ومفتاح الإدخال للرفع والإنزال، ومفتاح الهروب للإلغاء.</span>
+    <div class="dock-tools">
+      <div class="dock-status" role="status"><span id="pileStatus" data-i18n="stack.loading">جارٍ تجهيز الرافعة</span><b class="num" id="pileBay"></b></div>
+      <button type="button" id="pileView" disabled>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+        <span data-i18n="stack.overhead">من الأعلى</span>
+      </button>
+    </div>
     <div class="bar">
       <span class="count"><span data-i18n="stack.count">الحاويات في الساحة</span> <b class="num" id="pileCount">0</b></span>
-      <span style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <button class="btn flow" type="button" id="pileDrop" data-i18n="stack.drop">أنزِل حاوية</button>
-        <button class="btn ghost" type="button" id="pileReset" data-i18n="stack.reset">أعد ترتيب الرصّة</button>
+      <span class="dock-actions">
+        <button class="btn flow" type="button" id="pileDrop" data-i18n="stack.drop" disabled>أضف حاوية</button>
+        <button class="btn ghost" type="button" id="pileReset" data-i18n="stack.reset" disabled>أعد ترتيب الرصّة</button>
       </span>
     </div>
   </div>

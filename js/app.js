@@ -320,11 +320,27 @@
   (function pile() {
     if (!use3D) return;
     const canvas = $('#pile');
+    const drop = $('#pileDrop'), reset = $('#pileReset'), view = $('#pileView');
+    function label(el, state) {
+      el.dataset.i18n = 'stack.' + state;
+      el.textContent = t(el.dataset.i18n);
+    }
     observeScene(canvas, async () => {
       const { createPile } = await import('./pile.js');
-      const api = createPile(canvas, { onCount(c) { $('#pileCount').textContent = c; } });
-      $('#pileDrop').addEventListener('click', api.drop);
-      $('#pileReset').addEventListener('click', api.reset);
+      const api = await createPile(canvas, {
+        reduce,
+        onCount(c) { $('#pileCount').textContent = c; },
+        onView(overhead) { label($('span', view), overhead ? 'side' : 'overhead'); },
+        onStatus(state, bay, busy, full) {
+          label($('#pileStatus'), state);
+          $('#pileBay').textContent = bay;
+          drop.disabled = busy || full;
+        },
+      });
+      reset.disabled = false; view.disabled = false;
+      drop.addEventListener('click', api.drop);
+      reset.addEventListener('click', api.reset);
+      view.addEventListener('click', api.toggleView);
       window.__pile = api;
       return api;
     }, () => { $('#stack').hidden = true; }, '30% 0px');
